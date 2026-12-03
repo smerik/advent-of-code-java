@@ -21,4 +21,8 @@ public class Day01Service {
     public long getSolutionPart1() {
         return shed.multiplyThreeMostCommonIds();
     }
+
+    public long getSolutionPart2() {
+        return shed.multiplyThreeLeastCommonIds();
+    }
 }

@@ -20,16 +20,32 @@ public class Shed {
     }
 
     public long multiplyThreeMostCommonIds() {
-        return findThreeMostCommonIds().stream()
-                .mapToLong(Integer::longValue)
-                .reduce(1L, (a, b) -> a * b);
+        return multiply(findThreeMostCommonIds());
     }
 
     public Set<Integer> findThreeMostCommonIds() {
+        return findThreeIds(Map.Entry.comparingByValue(Comparator.reverseOrder()));
+    }
+
+    public long multiplyThreeLeastCommonIds() {
+        return multiply(findThreeLeastCommonIds());
+    }
+
+    public Set<Integer> findThreeLeastCommonIds() {
+        return findThreeIds(Map.Entry.comparingByValue());
+    }
+
+    private Set<Integer> findThreeIds(final Comparator<Map.Entry<Integer, Integer>> byCount) {
         return countByContainerId.entrySet().stream()
-                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+                .sorted(byCount.thenComparing(Map.Entry.comparingByKey()))
                 .limit(3)
                 .map(Map.Entry::getKey)
                 .collect(Collectors.toUnmodifiableSet());
+    }
+
+    private static long multiply(final Set<Integer> ids) {
+        return ids.stream()
+                .mapToLong(Integer::longValue)
+                .reduce(1L, (a, b) -> a * b);
     }
 }
